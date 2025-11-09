@@ -15,6 +15,14 @@ buildscript {
     }
 }
 
+// Configure Java toolchain for consistent JDK usage (targeting Java 17 LTS)
+// This lets Gradle download and use a matching JDK when supported.
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
 apply from: "variables.gradle"
 
 allprojects {
